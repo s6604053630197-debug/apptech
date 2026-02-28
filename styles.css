@@ -1,0 +1,367 @@
+.body{
+    font-family: "Noto Sans Thai",sans-serif;
+    font-optical-sizing: auto;
+    font-weight: weight;
+    font-style: normal;
+    font-variation-settings: "wdth"100;
+}
+header{
+    text-align: center;
+    padding: 24px 16px 8px 16px;
+}
+
+header h1{
+    margin: 0 0 0px;
+    font-size: 24px;
+}
+
+header p{
+    margin: 0;
+    color: darkgray;
+    font-size: 14px;
+}
+
+main{
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}
+.card img{
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.card h2{
+    margin: 12px 0 6px;
+    font-size: 18px;
+}
+
+.card p{
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: rgb(180, 44, 44);
+}
+
+.card button{
+    font-family: "Noto Sans Thai", sans-serif;
+    border: 1px solid #743737;
+    background: #5cd3cd;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+#overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(139, 140, 212, 0.4);
+  }
+
+  #overlay.open {
+    display: flex;
+  }
+
+  .overlay-box {
+    background: #975a5a;
+    border: 1px solid #96be7b;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    width: 90%;
+    max-width: 320px;
+  }
+
+  .overlay-box img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+  }
+
+  .overlay-box h2 {
+    margin: 10px 0 6px;
+    font-size: 20px;
+  }
+
+  .overlay-box p {
+    margin: 0 0 12px;
+    color: #555;
+  }
+
+  .overlay-box a,
+  .overlay-box button {
+    display: inline-block;
+    margin: 4px;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fd3f3f;
+    color: #020202;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  footer {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    padding: 20px 0;
+  }
+  /* =========================
+   Vintage / Retro Paper Theme
+   (Drop-in replacement for styles.css)
+   ========================= */
+
+/* --- Base --- */
+:root{
+  --paper: #d6dadb;
+  --paper-2: #efe1c6;
+  --ink: #2a241e;
+  --muted: #6b6258;
+  --border: rgba(0, 247, 41, 0.2);
+  --shadow: rgba(42,36,30,0.18);
+  --accent: #8b5e34;     /* warm brown */
+  --accent-2: #b07a3a;   /* brass */
+  --btn: #e9dcc5;
+  --btn-hover: #e3d2b6;
+}
+
+/* FIX: was ".body" -> should be "body" */
+body{
+  margin: 0;
+  color: var(--ink);
+  font-family: "Noto Sans Thai", system-ui, sans-serif;
+
+  /* paper texture feel */
+  background:
+    radial-gradient(1200px 600px at 10% 0%, rgba(139,94,52,0.10), transparent 55%),
+    radial-gradient(900px 520px at 90% 10%, rgba(176,122,58,0.08), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(42,36,30,0.03) 0px,
+      rgba(42,36,30,0.03) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, var(--paper), var(--paper-2));
+}
+
+/* Typography vibe: serif headline */
+header h1,
+.overlay-box h2{
+  font-family: "Noto Serif Thai", "Noto Sans Thai", serif;
+  letter-spacing: 0.4px;
+}
+
+/* --- Header --- */
+header{
+  text-align: center;
+  padding: 28px 16px 12px;
+
+  /* vintage top band */
+  background:
+    linear-gradient(180deg, rgba(42,36,30,0.10), transparent 55%),
+    radial-gradient(900px 220px at 50% 0%, rgba(139,94,52,0.18), transparent 60%);
+  border-bottom: 1px solid var(--border);
+}
+
+header h1{
+  margin: 0;
+  font-size: 26px;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.55);
+}
+
+header p{
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* --- Layout (main list) --- */
+main{
+  display: flex;
+  justify-content: center;
+  padding: 18px 10px 26px;
+}
+
+/* IMPORTANT: JS creates <article> without class "card"
+   So style the articles under #companyList */
+#companyList{
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  padding: 6px;
+}
+
+/* Card look: postcard + worn edges */
+#companyList article{
+  position: relative;
+  text-align: center;
+  padding: 14px 12px 12px;
+
+  background:
+    radial-gradient(500px 220px at 20% 0%, rgba(42,36,30,0.05), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,0.45), transparent 65%),
+    linear-gradient(180deg, #d2effa, #dff1ef);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow:
+    0 10px 20px var(--shadow),
+    0 1px 0 rgba(255,255,255,0.55) inset;
+
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+#companyList article:hover{
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 28px rgba(42,36,30,0.22),
+    0 1px 0 rgba(255,255,255,0.55) inset;
+}
+
+/* little label strip (like old stamp) */
+#companyList article::before{
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 54px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(139,94,52,0.35), rgba(139,94,52,0.18));
+  border: 1px solid rgba(139,94,52,0.25);
+  box-shadow: 0 6px 12px rgba(42,36,30,0.12);
+}
+
+#companyList article img{
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  filter: sepia(0.25) contrast(1.05) saturate(0.95);
+  margin-top: 6px;
+}
+
+#companyList article h2{
+  margin: 12px 0 6px;
+  font-size: 18px;
+}
+
+#companyList article p{
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* --- Buttons / links (vintage print button) --- */
+.open-btn,
+#overlayLink,
+#closeBtn{
+  font-family: "Noto Sans Thai", system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.open-btn,
+.overlay-box a,
+.overlay-box button{
+  display: inline-block;
+  margin: 4px;
+  padding: 7px 12px;
+
+  background: linear-gradient(180deg, var(--btn), rgba(233,220,197,0.75));
+  color: var(--ink);
+  text-decoration: none;
+
+  border: 1px solid rgba(42,36,30,0.25);
+  border-radius: 10px;
+
+  box-shadow:
+    0 8px 16px rgba(42,36,30,0.12),
+    0 1px 0 rgba(255,255,255,0.65) inset;
+
+  cursor: pointer;
+  transition: transform .08s ease, background .12s ease, box-shadow .12s ease;
+}
+
+.open-btn:hover,
+.overlay-box a:hover,
+.overlay-box button:hover{
+  background: linear-gradient(180deg, var(--btn-hover), rgba(227,210,182,0.70));
+  box-shadow:
+    0 10px 18px rgba(42,36,30,0.15),
+    0 1px 0 rgba(255,255,255,0.65) inset;
+}
+
+.open-btn:active,
+.overlay-box a:active,
+.overlay-box button:active{
+  transform: translateY(1px);
+}
+
+/* --- Overlay (parchment modal) --- */
+#overlay{
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    radial-gradient(900px 520px at 50% 30%, rgba(0,0,0,0.35), rgba(0,0,0,0.60));
+  backdrop-filter: blur(2px);
+}
+
+body.modal-open{
+  overflow: hidden;
+}
+
+.overlay-box{
+  width: 92%;
+  max-width: 360px;
+  text-align: center;
+  padding: 18px 16px 14px;
+
+  background:
+    radial-gradient(520px 220px at 30% 0%, rgba(42,36,30,0.06), transparent 60%),
+    linear-gradient(180deg, #c8e0ff, #72cddd);
+
+  border: 1px solid rgba(42,36,30,0.28);
+  border-radius: 14px;
+
+  box-shadow:
+    0 18px 40px rgba(0,0,0,0.38),
+    0 1px 0 rgba(255,255,255,0.55) inset;
+}
+
+.overlay-box img{
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: sepia(0.25) contrast(1.05) saturate(0.95);
+}
+
+.overlay-box h2{
+  margin: 10px 0 6px;
+  font-size: 20px;
+}
+
+.overlay-box p{
+  margin: 0 0 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* --- Footer --- */
+footer{
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(42,36,30,0.06), transparent 60%);
+}
+
+
